@@ -1,0 +1,6 @@
+{
+  "name": "SATARK — AI-Powered Personal Safety Platform",
+  "description": "Futuristic interactive website for SATARK, an AI-powered personal safety platform combining emergency SOS alerts, real-time location telemetry, nearby safe places, and context-aware risk prediction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
