@@ -35,6 +35,7 @@ import { PhoneAppMockup } from './components/PhoneAppMockup';
 import { AiModelVisualizer } from './components/AiModelVisualizer';
 import { UrbanSafetyMap } from './components/UrbanSafetyMap';
 import { AppShowcase } from './components/AppShowcase';
+import { DevelopersSection } from './components/DevelopersSection';
 import { Navbar } from './components/Navbar';
 import { exportSatarkProjectZip } from './components/ZipExporter';
 import { 
@@ -653,109 +654,9 @@ export default function App() {
       </section>
 
       {/* ──────────────────────────────────────────────────────────
-          SECTION 9: ABOUT THE DEVELOPERS
+          SECTION 9: ABOUT THE DEVELOPERS (INTERACTIVE HOVER SHOWCASE)
       ────────────────────────────────────────────────────────── */}
-      <section id="team" className="py-24 px-6 lg:px-12 border-t border-satark-blue/10 bg-[#030B16]">
-        <div className="max-w-7xl mx-auto space-y-16">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="text-satark-cyan text-xs font-mono font-bold tracking-widest uppercase">
-              The Engineering Team
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-white font-display">
-              THE MINDS BEHIND SATARK.
-            </h2>
-            <p className="text-satark-muted text-base">
-              Three developers. One vision. A safer tomorrow.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-            {DEVELOPERS.map((dev, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={{ y: -6 }}
-                className="glass-panel p-8 rounded-3xl border border-satark-blue/20 hover:border-satark-cyan/40 transition flex flex-col justify-between"
-              >
-                <div className="space-y-5">
-                  {/* Avatar / Portrait Badge */}
-                  <div className={`w-20 h-20 rounded-2xl bg-gradient-to-tr ${dev.gradient} p-0.5 shadow-md`}>
-                    <div className="w-full h-full bg-[#071525] rounded-2xl flex items-center justify-center font-display font-black text-2xl text-white">
-                      {dev.avatarText}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-bold text-white font-display">{dev.name}</h3>
-                    <div className="text-xs font-semibold text-satark-cyan uppercase tracking-wider mt-0.5 font-mono">
-                      {dev.role}
-                    </div>
-                    <div className="text-[11px] text-satark-muted mt-1 leading-snug">
-                      {dev.primaryArea}
-                    </div>
-                  </div>
-
-                  <p className="text-xs text-satark-muted leading-relaxed">
-                    {dev.bio}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {dev.skills.map((skill, sIdx) => (
-                      <span 
-                        key={sIdx} 
-                        className="text-[10px] font-mono font-semibold bg-white/5 text-slate-300 px-2.5 py-1 rounded-md border border-white/5"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Social and Contact Links */}
-                <div className="flex items-center gap-3 pt-6 mt-6 border-t border-white/5">
-                  {dev.github && (
-                    <a 
-                      href={dev.github} 
-                      target="_blank" 
-                      rel="noreferrer" 
-                      className="p-2 rounded-lg bg-white/5 text-satark-muted hover:text-white hover:bg-white/10 transition"
-                      title={`${dev.name} on GitHub`}
-                    >
-                      <Github className="w-4 h-4" />
-                    </a>
-                  )}
-                  {dev.linkedin && (
-                    <a 
-                      href={dev.linkedin} 
-                      target="_blank" 
-                      rel="noreferrer" 
-                      className="p-2 rounded-lg bg-white/5 text-satark-muted hover:text-white hover:bg-white/10 transition"
-                      title={`${dev.name} on LinkedIn`}
-                    >
-                      <Linkedin className="w-4 h-4" />
-                    </a>
-                  )}
-                  {dev.email && (
-                    <a 
-                      href={`mailto:${dev.email}`}
-                      className="p-2 rounded-lg bg-white/5 text-satark-muted hover:text-satark-cyan hover:bg-white/10 transition"
-                      title={`Email ${dev.name}`}
-                    >
-                      <Mail className="w-4 h-4" />
-                    </a>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Team Mission Statement */}
-          <div className="p-6 rounded-2xl bg-[#071525]/90 border border-satark-blue/20 text-center max-w-2xl mx-auto">
-            <p className="text-xs sm:text-sm font-semibold tracking-wide text-slate-300 font-display">
-              "WE BUILT SATARK WITH ONE GOAL — MAKING SAFETY MORE ACCESSIBLE THROUGH TECHNOLOGY."
-            </p>
-          </div>
-        </div>
-      </section>
+      <DevelopersSection />
 
       {/* ──────────────────────────────────────────────────────────
           SECTION 10: FUTURE VISION & RESEARCH ROADMAP

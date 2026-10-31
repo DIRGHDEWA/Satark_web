@@ -1,15 +1,29 @@
 export interface Developer {
+  id: string;
   name: string;
   role: string;
-  primaryArea: string;
-  bio: string;
+  degree: string;
+  shortIntro: string;
+  contributions: string[];
   skills: string[];
+  image: string;
+  avatarText: string;
+  gradient: string;
+  borderColor: string;
+  glowColor: string;
   github?: string;
   linkedin?: string;
   email?: string;
-  avatarText: string;
-  gradient: string;
 }
+
+export const SATARK_ASSETS = {
+  logo: "/assets/aistudio/satark_logo_e2f70a5e.png",
+  screenshots: {
+    home: "/assets/aistudio/WhatsApp_Image_2026-10-31_at_7.00.01_PM_ac7e50f7.jpeg",
+    map: "/assets/aistudio/image_8f5630d0.png",
+    sos: "/assets/screenshots/satark_sos_screen.png",
+  }
+};
 
 export const SATARK_CONFIG = {
   version: "v1.2.4-preview",
@@ -25,38 +39,71 @@ export const SATARK_CONFIG = {
 
 export const DEVELOPERS: Developer[] = [
   {
+    id: "dirgh-dewa",
     name: "Dirgh Dewa",
     role: "Lead Fullstack & AI-ML Engineer",
-    primaryArea: "Frontend Development, AI/ML Risk Modeling & System Integration",
-    bio: "Engineered the modern Android Jetpack Compose client architecture, trained the context-aware risk inference model, and orchestrated end-to-end telemetry pipelines linking on-device sensors to cloud dispatch nodes.",
-    skills: ["Android (Kotlin)", "Jetpack Compose", "Python ML / TFLite", "System Integration", "RESTful Architecture", "On-Device Telemetry"],
+    degree: "Computer Science & Engineering (CSE)",
+    shortIntro: "CSE engineer responsible for SATARK's frontend architecture, AI/ML risk-model development, and overall system integration.",
+    contributions: [
+      "Android application architecture using Kotlin and Jetpack Compose",
+      "ML-based risk prediction model engineering",
+      "Frontend development & high-performance UI state",
+      "End-to-end system integration",
+      "On-device telemetry and reactive emergency workflows"
+    ],
+    skills: ["Kotlin", "Android", "Jetpack Compose", "Python", "Machine Learning", "TensorFlow Lite", "REST APIs"],
+    image: "/assets/developers/dirgh_dewa.jpg",
+    avatarText: "DD",
+    gradient: "from-cyan-500 via-blue-600 to-indigo-600",
+    borderColor: "rgba(34, 211, 238, 0.5)",
+    glowColor: "rgba(34, 211, 238, 0.35)",
     github: "https://github.com/dirghdewa",
     linkedin: "https://linkedin.com/in/dirghdewa",
-    email: "dirghdewa@gmail.com",
-    avatarText: "DD",
-    gradient: "from-cyan-500 via-blue-600 to-indigo-600"
+    email: "dirghdewa@gmail.com"
   },
   {
+    id: "ayush-yadav",
     name: "Ayush Yadav",
     role: "Backend Architect & Database Engineer",
-    primaryArea: "Cloud Infrastructure, Distributed Systems & Database",
-    bio: "Engineered high-throughput cloud microservices for sub-second emergency SOS broadcasting, geospatial indexing for nearby CISF/police stations, and hardened MongoDB telemetry clusters.",
-    skills: ["Node.js", "Express.js", "MongoDB", "Geospatial Indexing", "WebSockets", "Data Security & JWT"],
-    github: "https://github.com/ayushyadav",
-    linkedin: "https://linkedin.com/in/ayushyadav",
+    degree: "Computer Science & Engineering (CSE)",
+    shortIntro: "CSE engineer responsible for backend architecture, database management, and reliable communication between SATARK's application services.",
+    contributions: [
+      "Node.js and Express backend microservices",
+      "MongoDB database architecture & spatial indexing",
+      "Emergency notification infrastructure & dispatch relays",
+      "RESTful API development & telemetry ingestion",
+      "Location-related backend geospatial services"
+    ],
+    skills: ["Node.js", "Express.js", "MongoDB", "REST APIs", "Database Management", "Backend Architecture"],
+    image: "/assets/developers/ayush_yadav.jpg",
     avatarText: "AY",
-    gradient: "from-blue-600 via-indigo-600 to-cyan-500"
+    gradient: "from-blue-600 via-indigo-600 to-cyan-500",
+    borderColor: "rgba(22, 140, 255, 0.5)",
+    glowColor: "rgba(22, 140, 255, 0.35)",
+    github: "https://github.com/ayushyadav",
+    linkedin: "https://linkedin.com/in/ayushyadav"
   },
   {
+    id: "disha-tomar",
     name: "Disha Tomar",
     role: "UI/UX & Documentation Associate",
-    primaryArea: "User Experience Research, QA & Technical Documentation",
-    bio: "Researched high-stress user interaction patterns during emergencies to optimize the 5-second SOS countdown UI, verified tactile shake response thresholds, and curated comprehensive safety manuals.",
-    skills: ["UI/UX Prototyping", "User Stress Testing", "Quality Assurance", "Technical Documentation", "Figma"],
-    github: "https://github.com/dishatomar",
-    linkedin: "https://linkedin.com/in/dishatomar",
+    degree: "Computer Science & Engineering (CSE)",
+    shortIntro: "CSE engineer focused on user experience, interface design, usability, quality assurance, and technical documentation for SATARK.",
+    contributions: [
+      "UI/UX research and design for high-stress scenarios",
+      "Emergency-screen usability & 5s SOS flow optimization",
+      "User interaction design & tactile feedback patterns",
+      "Quality assurance and test-case verification",
+      "Technical documentation and safety compliance manuals"
+    ],
+    skills: ["UI/UX Design", "Figma", "User Research", "Quality Assurance", "Technical Documentation"],
+    image: "/assets/developers/disha_tomar.jpg",
     avatarText: "DT",
-    gradient: "from-emerald-500 via-teal-600 to-cyan-600"
+    gradient: "from-teal-500 via-cyan-600 to-blue-600",
+    borderColor: "rgba(20, 184, 166, 0.5)",
+    glowColor: "rgba(20, 184, 166, 0.35)",
+    github: "https://github.com/dishatomar",
+    linkedin: "https://linkedin.com/in/dishatomar"
   }
 ];
 

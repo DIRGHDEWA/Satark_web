@@ -1,310 +1,341 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Shield, MapPin, AlertOctagon, PhoneCall, Sparkles, FileText, CheckCircle2, ChevronRight, Building, Radio } from 'lucide-react';
-import { SatarkLogo } from './SatarkLogo';
+import { 
+  Shield, 
+  MapPin, 
+  AlertOctagon, 
+  CheckCircle2, 
+  ChevronRight, 
+  ChevronLeft, 
+  Sparkles, 
+  Radio, 
+  AlertTriangle,
+  Compass,
+  Building
+} from 'lucide-react';
+import { SATARK_ASSETS } from '../data/satarkData';
 
-interface ShowcaseScreen {
-  id: string;
+export type ShowcaseTab = 'home' | 'sos' | 'map';
+
+interface ScreenData {
+  id: ShowcaseTab;
+  tabLabel: string;
   title: string;
   subtitle: string;
   badge: string;
   description: string;
   highlights: string[];
-  screenType: 'hub' | 'sos' | 'map' | 'places' | 'ai' | 'reports';
+  imageSrc?: string;
+  isCustomScreen?: boolean;
 }
 
-const SHOWCASE_SCREENS: ShowcaseScreen[] = [
+const SCREENS: ScreenData[] = [
   {
-    id: 'hub',
-    title: 'Safety Hub & Real-Time Status',
-    subtitle: 'Primary Command Dashboard',
-    badge: 'LIVE TELEMETRY',
-    description: 'The core interface displaying real-time safety scores (e.g. 18/100 Low Risk), active threat advisories, device sensor status, and prominent emergency dispatch shortcuts.',
+    id: 'home',
+    tabLabel: 'Home',
+    title: 'Safety Hub & Protection Status',
+    subtitle: 'Primary Android Application Dashboard',
+    badge: 'LIVE STATUS: 18/100',
+    description: 'The real-time command dashboard of SATARK. Displays the on-device safety index (18/100 Low Risk), active threat advisories (Cyber Threat & Device Security, Crime Area Notification), instant one-tap Emergency SOS trigger, and quick safety action shortcuts.',
     highlights: [
-      'Live risk index gauge with color-coded safety rating',
-      'Device security and permission auditing banner',
-      'One-tap tactile access to emergency SOS and safe tools'
+      'Live safety status gauge with real-time risk classification',
+      'Active background protection indicator and threat notification feeds',
+      'Tactile one-tap emergency SOS dispatch banner',
+      'Quick action shortcuts for Safe Places, Bluff Call, and Shake SOS triggers'
     ],
-    screenType: 'hub'
+    imageSrc: SATARK_ASSETS.screenshots.home
   },
   {
     id: 'sos',
-    title: 'Emergency SOS Protocol',
-    subtitle: '5-Second Cancelable Dispatch',
-    badge: 'CRITICAL OVERRIDE',
-    description: 'Triggered via UI tap, pocket shake gestures, or physical hardware button sequences. Provides a 5-second cancelable window to avert false alarms before multi-channel broadcasting.',
+    tabLabel: 'SOS',
+    title: 'Emergency SOS Countdown Protocol',
+    subtitle: '5-Second Cancelable Dispatch Interface',
+    badge: 'EMERGENCY PROTOCOL',
+    description: 'The critical emergency trigger workflow. Whether activated via on-screen button, pocket shake gestures, or physical hardware button sequences, a 5-second circular countdown activates with high-contrast pulsing red visuals, allowing users to avert false alarms or immediately override to dispatch help.',
     highlights: [
-      'Pulsing high-visibility circular countdown',
-      'Instant override to dispatch immediately',
-      'SMS alerts & live GPS coordinate trail dispatched to guardians'
+      'High-visibility 5-second circular countdown timer with pulsating red halo',
+      'Immediate alert dispatch override button for zero-second emergency panic',
+      'Cancel alert button to prevent accidental false dispatches',
+      'Automated background SMS transmission and encrypted GPS coordinate trail'
     ],
-    screenType: 'sos'
+    imageSrc: SATARK_ASSETS.screenshots.sos,
+    isCustomScreen: true
   },
   {
     id: 'map',
-    title: 'Live Telemetry & Navigation',
-    subtitle: 'Encrypted Geospatial Breadcrumbs',
-    badge: 'ACCURACY ±3M',
-    description: 'Combines Android FusedLocationProvider with OpenStreetMap vector rendering. Displays user breadcrumbs, path corridors, and accuracy indicators.',
+    tabLabel: 'Map',
+    title: 'Live Safe Map & Active Tracking',
+    subtitle: 'Geospatial Intelligence & Verified Safe Havens',
+    badge: 'OPTIMAL ROUTE: 831M',
+    description: 'The geospatial tracking interface of SATARK. Utilizes Android Location Services and vector mapping to display the user\'s real-time position, calculated illuminated route, and nearby verified safe sanctuaries: Sanskar Hospital (831m), CISF Security Post (1.6km), Police Station (720m), and Metro Station (1.1km).',
     highlights: [
-      'Low-battery consumption GPS streaming',
-      'Continuous breadcrumb trail recording during active trips',
-      'Dynamic day/night high-contrast tactical styling'
+      'High-precision GPS active tracking corridor with live speed and location breadcrumbs',
+      'Dynamic spatial ranking to nearest 24/7 hospitals, CISF security posts, and police booths',
+      'Categorized place filters: Hospitals, Police & CISF, Safe Spots, Transport, Pharmacies',
+      'Direct one-tap navigation guidance and emergency phone contact hotlines'
     ],
-    screenType: 'map'
-  },
-  {
-    id: 'places',
-    title: 'Nearby Safe Places & CISF Hubs',
-    subtitle: 'Verified Safe Havens',
-    badge: 'VERIFIED SANCTUARY',
-    description: 'Instant spatial discovery of nearest 24/7 facilities: Central Armed Police/CISF posts, hospitals, police booths, metro security, and well-lit shelters.',
-    highlights: [
-      'Sub-second Haversine distance calculation to nearest refuge',
-      'Turn-by-turn guidance prioritizing populated routes',
-      'Direct emergency facility contact hotlines'
-    ],
-    screenType: 'places'
-  },
-  {
-    id: 'ai',
-    title: 'Contextual AI Assistant',
-    subtitle: 'Intelligent Risk Modeling',
-    badge: 'ON-DEVICE ML',
-    description: 'Context-aware neural classification engine analyzing ambient factors (time, isolated corridors, abnormal movement) to deliver proactive safety recommendations.',
-    highlights: [
-      'Completely on-device inference for total user privacy',
-      'Categorizes situations into Low, Medium, and High risk',
-      'Never uploads private sensor streams to external clouds'
-    ],
-    screenType: 'ai'
-  },
-  {
-    id: 'reports',
-    title: 'Community Incident Reports',
-    subtitle: 'Crowdsourced Awareness',
-    badge: 'COMMUNITY SAFETY',
-    description: 'Enables users to review verified incident alerts such as broken street lighting, deserted construction zones, or suspicious activity within a 5km radius.',
-    highlights: [
-      'Community caution markers with verified timestamps',
-      'Hardware and sensor self-test diagnostic tool',
-      'Report submission with location privacy masking'
-    ],
-    screenType: 'reports'
+    imageSrc: SATARK_ASSETS.screenshots.map
   }
 ];
 
 export const AppShowcase: React.FC = () => {
-  const [activeScreenIndex, setActiveScreenIndex] = useState(0);
-  const activeScreen = SHOWCASE_SCREENS[activeScreenIndex];
+  const [activeTab, setActiveTab] = useState<ShowcaseTab>('home');
+  const [sosTimer, setSosTimer] = useState(5);
+
+  const activeScreenIndex = SCREENS.findIndex((s) => s.id === activeTab);
+  const currentScreen = SCREENS[activeScreenIndex];
+
+  const handleNext = () => {
+    const nextIdx = (activeScreenIndex + 1) % SCREENS.length;
+    setActiveTab(SCREENS[nextIdx].id);
+  };
+
+  const handlePrev = () => {
+    const prevIdx = (activeScreenIndex - 1 + SCREENS.length) % SCREENS.length;
+    setActiveTab(SCREENS[prevIdx].id);
+  };
 
   return (
-    <div className="glass-panel rounded-3xl p-6 md:p-12 border border-satark-cyan/30 text-left relative overflow-hidden">
-      <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-        <span className="text-satark-cyan text-xs font-mono font-bold tracking-widest uppercase">
-          Tactical Interface
-        </span>
+    <div className="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 border border-satark-cyan/30 text-left relative overflow-hidden">
+      
+      {/* Background ambient lighting */}
+      <div className="absolute top-1/2 right-10 w-96 h-96 bg-satark-blue/15 rounded-full blur-[140px] pointer-events-none" />
+
+      {/* Header bar */}
+      <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-satark-navy border border-satark-cyan/30 text-satark-cyan text-xs font-mono font-bold tracking-widest uppercase">
+          <Sparkles className="w-3.5 h-3.5 text-satark-cyan" />
+          <span>Actual Application Interface</span>
+        </div>
         <h2 className="text-3xl sm:text-5xl font-black text-white font-display">
           EXPLORE SATARK IN ACTION.
         </h2>
-        <p className="text-satark-muted text-base">
-          Inspect key screens and workflows designed for clarity under high-stress emergency conditions.
+        <p className="text-satark-muted text-base leading-relaxed">
+          Inspect the latest genuine Android application screens designed for speed, clarity, and decisive action during emergency conditions.
         </p>
+
+        {/* 3 Navigation Tabs: Home, SOS, Map */}
+        <div className="pt-4 flex items-center justify-center gap-2 sm:gap-3">
+          {SCREENS.map((screen) => {
+            const isSelected = activeTab === screen.id;
+            return (
+              <button
+                key={screen.id}
+                onClick={() => setActiveTab(screen.id)}
+                className={`px-5 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider font-bold transition-all duration-200 active:scale-95 flex items-center gap-2 ${
+                  isSelected
+                    ? 'bg-gradient-to-r from-satark-blue to-satark-cyan text-[#030B16] shadow-neon-blue'
+                    : 'bg-[#071525] text-satark-muted hover:text-white border border-white/10 hover:border-satark-cyan/30'
+                }`}
+              >
+                {screen.id === 'home' && <Shield className="w-3.5 h-3.5" />}
+                {screen.id === 'sos' && <AlertOctagon className="w-3.5 h-3.5" />}
+                {screen.id === 'map' && <MapPin className="w-3.5 h-3.5" />}
+                <span>{screen.tabLabel}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         
-        {/* Left Side: Interactive Screen Switcher Navigation & Details */}
+        {/* Left Side: Screenshot Details & Workflow Highlights */}
         <div className="lg:col-span-7 space-y-6">
-          {/* Pills Selector */}
-          <div className="flex flex-wrap gap-2">
-            {SHOWCASE_SCREENS.map((screen, idx) => (
-              <button
-                key={screen.id}
-                onClick={() => setActiveScreenIndex(idx)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition active:scale-95 ${
-                  activeScreenIndex === idx
-                    ? 'bg-satark-blue text-white shadow-neon-blue font-bold border border-satark-cyan/50'
-                    : 'bg-[#071525] text-satark-muted hover:text-white border border-white/5'
-                }`}
-              >
-                {screen.title.split(' ')[0]} {screen.title.split(' ')[1] || ''}
-              </button>
-            ))}
-          </div>
-
-          {/* Active Screen Information Card */}
-          <motion.div
-            key={activeScreen.id}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.3 }}
-            className="space-y-4 bg-[#05101E]/90 p-6 sm:p-8 rounded-2xl border border-satark-blue/20"
-          >
-            <div className="flex items-center gap-3">
-              <span className="text-[10px] font-mono font-bold text-satark-cyan bg-satark-cyan/10 border border-satark-cyan/30 px-3 py-1 rounded-full uppercase">
-                {activeScreen.badge}
-              </span>
-              <span className="text-xs text-satark-muted font-mono">{activeScreen.subtitle}</span>
-            </div>
-
-            <h3 className="text-2xl font-bold text-white font-display">
-              {activeScreen.title}
-            </h3>
-
-            <p className="text-satark-muted text-sm sm:text-base leading-relaxed">
-              {activeScreen.description}
-            </p>
-
-            <div className="pt-2 space-y-2.5">
-              <span className="text-xs font-bold text-slate-300 font-mono uppercase tracking-wider block">
-                Key Architectural Highlights:
-              </span>
-              {activeScreen.highlights.map((h, i) => (
-                <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
-                  <CheckCircle2 className="w-4 h-4 text-satark-cyan flex-shrink-0 mt-0.5" />
-                  <span>{h}</span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Right Side: High-Fidelity Interactive Screen Preview Frame */}
-        <div className="lg:col-span-5 flex justify-center">
-          <div className="w-[300px] sm:w-[330px] h-[600px] bg-[#0A1626] rounded-[44px] p-2.5 shadow-2xl border-4 border-slate-700/60 shadow-cyan-500/20 relative overflow-hidden select-none">
-            {/* Phone notch */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-5 bg-[#040913] rounded-b-xl z-40 flex items-center justify-center">
-              <div className="w-10 h-1 bg-slate-700 rounded-full" />
-            </div>
-
-            {/* Screen inner */}
-            <div className="w-full h-full bg-[#05101E] rounded-[36px] overflow-hidden flex flex-col justify-between pt-6 text-white font-sans text-xs">
-              
-              {/* Top header */}
-              <div className="px-4 py-2 flex items-center justify-between border-b border-white/5 bg-[#071525]">
-                <div className="flex items-center gap-1.5">
-                  <SatarkLogo className="w-4 h-4" />
-                  <span className="font-display font-bold text-sm tracking-wide text-white">SATARK</span>
-                </div>
-                <span className="text-[9px] font-mono text-satark-cyan bg-satark-cyan/15 px-2 py-0.5 rounded-full">
-                  {activeScreen.badge}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentScreen.id}
+              initial={{ opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 16 }}
+              transition={{ duration: 0.25 }}
+              className="space-y-5 bg-[#05101E]/95 p-6 sm:p-8 rounded-3xl border border-satark-blue/20 shadow-xl"
+            >
+              {/* Badge & Subtitle */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="text-[10px] font-mono font-bold text-satark-cyan bg-satark-cyan/15 border border-satark-cyan/40 px-3 py-1 rounded-full uppercase tracking-wider">
+                  {currentScreen.badge}
+                </span>
+                <span className="text-xs text-satark-muted font-mono">
+                  {currentScreen.subtitle}
                 </span>
               </div>
 
-              {/* Dynamic screen display */}
-              <div className="flex-1 p-4 overflow-y-auto space-y-3">
-                {activeScreen.screenType === 'hub' && (
-                  <div className="space-y-3">
-                    <div className="bg-white/5 p-4 rounded-xl border border-white/10 text-left">
-                      <div className="text-[10px] text-emerald-400 font-bold uppercase">SAFETY STATUS • LIVE</div>
-                      <div className="text-3xl font-black font-display text-white mt-1">18 <span className="text-sm text-slate-400">/ 100</span></div>
-                      <div className="text-xs text-emerald-400 font-bold uppercase mt-0.5">LOW RISK</div>
-                      <div className="w-full bg-white/10 h-1.5 rounded-full mt-2">
-                        <div className="w-1/5 bg-emerald-500 h-full rounded-full" />
-                      </div>
-                    </div>
-                    <div className="bg-gradient-to-r from-red-600 to-rose-600 text-white p-3 rounded-xl flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <AlertOctagon className="w-5 h-5" />
-                        <div>
-                          <div className="font-bold text-xs">Emergency SOS</div>
-                          <div className="text-[10px] text-white/80">Tap for instant dispatch</div>
-                        </div>
-                      </div>
-                      <ChevronRight className="w-4 h-4" />
-                    </div>
-                  </div>
-                )}
+              {/* Title */}
+              <h3 className="text-2xl sm:text-3xl font-black text-white font-display">
+                {currentScreen.title}
+              </h3>
 
-                {activeScreen.screenType === 'sos' && (
-                  <div className="h-full flex flex-col items-center justify-center text-center space-y-4 py-8">
-                    <div className="w-24 h-24 rounded-full border-4 border-satark-red bg-satark-red/20 flex items-center justify-center text-4xl font-black font-display text-satark-red animate-pulse">
-                      5s
-                    </div>
-                    <div className="space-y-1">
-                      <h4 className="text-base font-bold text-white">SOS Trigger Activated</h4>
-                      <p className="text-[11px] text-slate-300">Sending encrypted GPS coordinates to emergency guardians...</p>
-                    </div>
-                    <div className="w-full py-2.5 rounded-xl bg-white text-satark-red font-bold text-xs uppercase">
-                      Cancel Countdown
-                    </div>
-                  </div>
-                )}
+              {/* Description */}
+              <p className="text-satark-muted text-sm sm:text-base leading-relaxed">
+                {currentScreen.description}
+              </p>
 
-                {activeScreen.screenType === 'map' && (
-                  <div className="space-y-3">
-                    <div className="h-44 rounded-xl bg-slate-900 border border-satark-blue/30 relative overflow-hidden flex items-center justify-center">
-                      <div className="absolute inset-0 cyber-grid opacity-50" />
-                      <div className="w-4 h-4 rounded-full bg-satark-cyan border-2 border-white animate-ping absolute" />
-                      <div className="w-4 h-4 rounded-full bg-satark-cyan border-2 border-white relative z-10" />
-                    </div>
-                    <div className="bg-white/5 p-3 rounded-xl border border-white/10">
-                      <div className="text-xs font-bold text-white">Active GPS Corridor</div>
-                      <div className="text-[10px] text-satark-muted">Latitude: 28.6139° N • Speed: 4.2 km/h</div>
-                    </div>
-                  </div>
-                )}
-
-                {activeScreen.screenType === 'places' && (
-                  <div className="space-y-2">
-                    <div className="bg-white/5 p-3 rounded-xl border border-white/10 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Building className="w-4 h-4 text-satark-cyan" />
-                        <div>
-                          <div className="font-bold text-xs text-white">CISF Station 12</div>
-                          <div className="text-[10px] text-satark-muted">Metro Line 3 Entry</div>
-                        </div>
-                      </div>
-                      <span className="text-xs font-bold text-satark-cyan">350m</span>
-                    </div>
-                    <div className="bg-white/5 p-3 rounded-xl border border-white/10 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Shield className="w-4 h-4 text-emerald-400" />
-                        <div>
-                          <div className="font-bold text-xs text-white">City Police Booth</div>
-                          <div className="text-[10px] text-satark-muted">Staff on Duty</div>
-                        </div>
-                      </div>
-                      <span className="text-xs font-bold text-emerald-400">580m</span>
-                    </div>
-                  </div>
-                )}
-
-                {activeScreen.screenType === 'ai' && (
-                  <div className="space-y-3">
-                    <div className="bg-satark-blue/15 p-4 rounded-xl border border-satark-cyan/30 text-left">
-                      <div className="flex items-center gap-1.5 text-satark-cyan font-mono text-[10px] font-bold">
-                        <Sparkles className="w-3.5 h-3.5" /> ON-DEVICE INFERENCE
-                      </div>
-                      <div className="text-sm font-bold text-white mt-1">Context Analysis</div>
-                      <p className="text-[11px] text-slate-300 mt-1">
-                        Ambient parameters calibrated. Acceleration steady, route populated. Risk status verified normal.
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {activeScreen.screenType === 'reports' && (
-                  <div className="space-y-2">
-                    <div className="bg-white/5 p-3 rounded-xl border border-white/10">
-                      <div className="text-xs font-bold text-white">Community Alert</div>
-                      <div className="text-[10px] text-amber-400 mt-0.5">⚠️ Unlit crossroad reported 900m East</div>
-                      <div className="text-[9px] text-satark-muted mt-1">Reported 22m ago by verified user</div>
-                    </div>
-                  </div>
-                )}
+              {/* Architectural Highlights */}
+              <div className="pt-2 space-y-3">
+                <span className="text-xs font-mono font-bold text-slate-300 uppercase tracking-wider block">
+                  Interface & Engineering Highlights:
+                </span>
+                <ul className="space-y-2.5">
+                  {currentScreen.highlights.map((h, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+                      <CheckCircle2 className="w-4 h-4 text-satark-cyan flex-shrink-0 mt-0.5" />
+                      <span className="leading-relaxed">{h}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Bottom bar preview */}
-              <div className="p-3 bg-[#071525] border-t border-white/10 flex items-center justify-around text-slate-400 text-[10px]">
-                <span className="text-satark-cyan font-bold">Hub</span>
-                <span>Map</span>
-                <span className="w-6 h-6 rounded-full bg-satark-blue/30 flex items-center justify-center text-white">S</span>
-                <span>Reports</span>
-                <span>AI</span>
+              {/* Screen Stepper Controls */}
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                <span className="text-satark-muted">
+                  Screen {activeScreenIndex + 1} of {SCREENS.length}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={handlePrev}
+                    className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition active:scale-95 flex items-center gap-1"
+                    title="Previous Screen"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    <span>Prev</span>
+                  </button>
+                  <button
+                    onClick={handleNext}
+                    className="p-2 rounded-lg bg-satark-blue/20 hover:bg-satark-blue/30 text-satark-cyan hover:text-white transition active:scale-95 flex items-center gap-1 font-bold"
+                    title="Next Screen"
+                  >
+                    <span>Next</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Right Side: Realistic Smartphone Mockup Displaying Genuine Screenshots */}
+        <div className="lg:col-span-5 flex justify-center">
+          <div className="relative w-[320px] sm:w-[350px] h-[670px] sm:h-[710px] bg-[#071322] rounded-[48px] p-2.5 shadow-2xl border-4 border-slate-700/70 shadow-cyan-500/20 flex flex-col justify-between overflow-hidden select-none">
+            
+            {/* Ambient chassis reflection */}
+            <div className="absolute top-0 right-0 w-32 h-64 bg-white/5 rounded-bl-full pointer-events-none" />
+
+            {/* Smartphone Top Speaker & Camera Notch */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-5 bg-[#040913] rounded-b-2xl z-40 flex items-center justify-center">
+              <div className="w-10 h-1 bg-slate-700 rounded-full" />
             </div>
+
+            {/* Internal Screen Viewport: 100% genuine aspect ratio, no cropping */}
+            <div className="relative w-full h-full rounded-[40px] overflow-hidden bg-[#030914] flex items-center justify-center">
+              <AnimatePresence mode="wait">
+                
+                {/* 1. HOME SCREEN: Real Screenshot */}
+                {activeTab === 'home' && (
+                  <motion.div
+                    key="screen-home"
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.25 }}
+                    className="w-full h-full flex items-center justify-center bg-white"
+                  >
+                    <img
+                      src={currentScreen.imageSrc}
+                      alt="SATARK Android Home Screen / Safety Hub"
+                      className="w-full h-full object-contain select-none"
+                    />
+                  </motion.div>
+                )}
+
+                {/* 2. SOS SCREEN: High-Fidelity SATARK SOS Countdown Interface */}
+                {activeTab === 'sos' && (
+                  <motion.div
+                    key="screen-sos"
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.25 }}
+                    className="w-full h-full bg-[#050005] flex flex-col justify-between p-6 pt-9 text-white font-sans text-center"
+                  >
+                    {/* Top status bar */}
+                    <div className="flex justify-between items-center text-[10px] font-semibold text-slate-400">
+                      <span>7:00</span>
+                      <span>5.99 KB/s • 📶 36%</span>
+                    </div>
+
+                    <div className="space-y-4 my-auto">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/50 text-red-400 text-[10px] font-mono font-bold uppercase tracking-wider">
+                        <AlertOctagon className="w-3.5 h-3.5 animate-pulse" />
+                        <span>EMERGENCY PROTOCOL ENGAGED</span>
+                      </div>
+
+                      {/* Pulsing circular countdown */}
+                      <div className="relative w-36 h-36 mx-auto flex items-center justify-center">
+                        <div className="absolute inset-0 rounded-full border-4 border-red-500/30 animate-ping" />
+                        <div className="absolute inset-2 rounded-full border-2 border-red-500/60" />
+                        <div className="w-28 h-28 rounded-full bg-gradient-to-br from-red-600 to-rose-700 flex flex-col items-center justify-center shadow-neon-red">
+                          <span className="text-5xl font-black font-display text-white">{sosTimer}</span>
+                          <span className="text-[10px] font-mono tracking-widest text-red-100 uppercase">SECONDS</span>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1">
+                        <h4 className="text-lg font-bold text-white">Alerting Emergency Guardians</h4>
+                        <p className="text-xs text-slate-300 max-w-xs mx-auto leading-relaxed">
+                          Broadcasting encrypted GPS coordinates, active movement trail, and battery telemetry.
+                        </p>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-red-950/40 border border-red-500/20 text-[11px] text-red-200 text-left space-y-1">
+                        <div className="font-bold flex items-center gap-1.5">
+                          <Radio className="w-3 h-3 text-red-400 animate-pulse" />
+                          <span>Emergency Contacts: 3 Configured</span>
+                        </div>
+                        <div className="text-[10px] text-slate-400">
+                          Automated SMS dispatch scheduled on countdown zero.
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Cancel button */}
+                    <div className="space-y-2 pb-2">
+                      <button
+                        onClick={() => setSosTimer(sosTimer > 1 ? sosTimer - 1 : 5)}
+                        className="w-full py-3.5 rounded-2xl bg-white text-red-600 font-black text-xs uppercase tracking-wider shadow-lg active:scale-95 transition"
+                      >
+                        CANCEL ALERT
+                      </button>
+                      <span className="text-[10px] text-slate-500 font-mono block">
+                        Tap button above to simulate cancellation
+                      </span>
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* 3. MAP SCREEN: Real Screenshot */}
+                {activeTab === 'map' && (
+                  <motion.div
+                    key="screen-map"
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.25 }}
+                    className="w-full h-full flex items-center justify-center bg-[#071322]"
+                  >
+                    <img
+                      src={currentScreen.imageSrc}
+                      alt="SATARK Android Live Safe Map Screenshot"
+                      className="w-full h-full object-contain select-none"
+                    />
+                  </motion.div>
+                )}
+
+              </AnimatePresence>
+            </div>
+
+            {/* Bottom Home Indicator Bar */}
+            <div className="w-32 h-1 bg-slate-600/70 rounded-full mx-auto my-1" />
           </div>
         </div>
 

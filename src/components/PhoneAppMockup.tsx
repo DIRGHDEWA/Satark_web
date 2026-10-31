@@ -236,73 +236,25 @@ export const PhoneAppMockup: React.FC<PhoneAppMockupProps> = ({ onSosTriggered }
             </motion.div>
           )}
 
-          {/* TAB 2: INTERACTIVE MAP FRAGMENT */}
+          {/* TAB 2: INTERACTIVE MAP FRAGMENT WITH GENUINE SCREENSHOT */}
           {activeTab === 'map' && (
             <motion.div 
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="space-y-3"
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="space-y-2 h-full flex flex-col justify-between"
             >
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-800">Nearby Verified Hubs</span>
-                <span className="text-emerald-600 text-[11px] font-semibold">GPS Active ±3m</span>
+              <div className="flex items-center justify-between text-xs px-1">
+                <span className="font-bold text-slate-800">Live Safe Map • Active Tracking</span>
+                <span className="text-emerald-600 text-[10px] font-semibold">GPS Active ±3m</span>
               </div>
 
-              {/* Simulated Map Graphic with Pin Points */}
-              <div className="relative w-full h-44 rounded-2xl bg-[#071525] overflow-hidden border border-slate-200 flex items-center justify-center">
-                {/* Background grid */}
-                <div className="absolute inset-0 cyber-grid opacity-30" />
-                {/* Simulated roads */}
-                <div className="absolute w-full h-2 bg-slate-700/50 top-1/2 -translate-y-1/2" />
-                <div className="absolute h-full w-2 bg-slate-700/50 left-1/3" />
-                <div className="absolute h-full w-2 bg-slate-700/50 left-2/3 rotate-12" />
-
-                {/* User Current Position Pulse */}
-                <div className="relative z-10 flex flex-col items-center">
-                  <div className="w-4 h-4 rounded-full bg-satark-blue border-2 border-white shadow-lg animate-ping absolute" />
-                  <div className="w-4 h-4 rounded-full bg-satark-blue border-2 border-white shadow-lg relative z-10" />
-                  <span className="text-[9px] bg-slate-900/90 text-white px-1.5 py-0.5 rounded mt-1 font-mono">You are here</span>
-                </div>
-
-                {/* Nearby CISF / Police Pin */}
-                <div className="absolute top-4 left-6 flex items-center gap-1 bg-white/90 backdrop-blur-sm text-slate-800 px-2 py-0.5 rounded-full text-[9px] font-bold shadow-md">
-                  <Building className="w-3 h-3 text-satark-blue" />
-                  <span>CISF Post (350m)</span>
-                </div>
-
-                {/* Nearby Hospital Pin */}
-                <div className="absolute bottom-4 right-5 flex items-center gap-1 bg-white/90 backdrop-blur-sm text-slate-800 px-2 py-0.5 rounded-full text-[9px] font-bold shadow-md">
-                  <Hospital className="w-3 h-3 text-rose-500" />
-                  <span>City Hospital (700m)</span>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <div className="bg-white p-3 rounded-xl border border-slate-100 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-sky-50 text-satark-blue flex items-center justify-center font-bold text-xs">
-                      <Building className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-slate-800">Metro Station Security & CISF</div>
-                      <div className="text-[10px] text-slate-500">Open 24/7 • Well-lit public zone</div>
-                    </div>
-                  </div>
-                  <span className="text-xs font-extrabold text-satark-blue">350m</span>
-                </div>
-
-                <div className="bg-white p-3 rounded-xl border border-slate-100 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs">
-                      <Shield className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold text-slate-800">Central Police Assistance Booth</div>
-                      <div className="text-[10px] text-slate-500">Emergency Staff on Duty</div>
-                    </div>
-                  </div>
-                  <span className="text-xs font-extrabold text-emerald-600">550m</span>
-                </div>
+              {/* Genuine Map Screen Screenshot */}
+              <div className="relative w-full h-[470px] rounded-2xl bg-[#071322] overflow-hidden border border-slate-200 shadow-md">
+                <img
+                  src="/assets/aistudio/image_8f5630d0.png"
+                  alt="SATARK Android Live Safe Map"
+                  className="w-full h-full object-cover"
+                />
               </div>
             </motion.div>
           )}
