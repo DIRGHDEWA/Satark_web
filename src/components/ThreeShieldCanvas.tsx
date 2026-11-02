@@ -184,95 +184,39 @@ export const ThreeShieldCanvas: React.FC<ThreeShieldCanvasProps> = ({
     innerMesh.position.z = 0.12;
     shieldGroup.add(innerMesh);
 
-    // Part 3: Blue Right Cyber Energy Curve
-    const blueCurveShape = new THREE.Shape();
-    blueCurveShape.moveTo(0, 1.4);
-    blueCurveShape.quadraticCurveTo(1.0, 0.8, 0.95, -0.2);
-    blueCurveShape.quadraticCurveTo(0.5, 0.3, 0.1, 0.5);
-    blueCurveShape.lineTo(0, 1.4);
-    blueCurveShape.closePath();
+    // Central Genuine SATARK Logo Core Emblem (Truly Transparent High-Resolution PNG)
+    const textureLoader = new THREE.TextureLoader();
+    const logoTexture = textureLoader.load('/assets/aistudio/satark_emblem_transparent.png?v=2');
+    logoTexture.colorSpace = THREE.SRGBColorSpace;
+    logoTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
-    const blueGeom = new THREE.ExtrudeGeometry(blueCurveShape, {
-      depth: 0.06,
-      bevelEnabled: true,
-      bevelSegments: 2,
-      bevelSize: 0.02,
-      bevelThickness: 0.02,
-    });
-    blueGeom.center();
-    const blueMat = new THREE.MeshPhysicalMaterial({
-      color: 0x168CFF,
-      emissive: 0x0c4a8a,
-      emissiveIntensity: 0.6,
-      metalness: 0.6,
-      roughness: 0.15,
-      clearcoat: 1.0,
-      envMapIntensity: 2.0,
-    });
-    const blueMesh = new THREE.Mesh(blueGeom, blueMat);
-    blueMesh.position.set(0.3, 0.3, 0.18);
-    shieldGroup.add(blueMesh);
-
-    // Part 4: Crimson Left Emergency Alert Wing
-    const redCurveShape = new THREE.Shape();
-    redCurveShape.moveTo(0, -1.4);
-    redCurveShape.quadraticCurveTo(-1.0, -0.3, -0.95, 0.5);
-    redCurveShape.quadraticCurveTo(-0.4, -0.2, -0.1, -0.4);
-    redCurveShape.lineTo(0, -1.4);
-    redCurveShape.closePath();
-
-    const redGeom = new THREE.ExtrudeGeometry(redCurveShape, {
-      depth: 0.06,
-      bevelEnabled: true,
-      bevelSegments: 2,
-      bevelSize: 0.02,
-      bevelThickness: 0.02,
-    });
-    redGeom.center();
-    const redMat = new THREE.MeshPhysicalMaterial({
-      color: 0xFF304F,
-      emissive: 0x8a0c20,
-      emissiveIntensity: 0.6,
-      metalness: 0.6,
-      roughness: 0.15,
-      clearcoat: 1.0,
-      envMapIntensity: 2.0,
-    });
-    const redMesh = new THREE.Mesh(redGeom, redMat);
-    redMesh.position.set(-0.3, -0.2, 0.18);
-    shieldGroup.add(redMesh);
-
-    // Part 5: Central Polished Chrome 'S' Conduit
-    const sCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.32, 0.55, 0.24),
-      new THREE.Vector3(-0.15, 0.42, 0.25),
-      new THREE.Vector3(-0.25, 0.15, 0.25),
-      new THREE.Vector3(0.0, 0.0, 0.26),
-      new THREE.Vector3(0.28, -0.18, 0.25),
-      new THREE.Vector3(0.18, -0.48, 0.24),
-      new THREE.Vector3(-0.3, -0.58, 0.23),
-    ]);
-    const sGeom = new THREE.TubeGeometry(sCurve, 48, 0.07, 12, false);
-    const sMat = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      metalness: 0.98,
-      roughness: 0.06,
-      envMapIntensity: 2.5,
-    });
-    const sMesh = new THREE.Mesh(sGeom, sMat);
-    shieldGroup.add(sMesh);
-
-    // Part 6: Core Quantum Micro-Reactor Center Node
-    const coreGeom = new THREE.OctahedronGeometry(0.14, 0);
-    const coreMat = new THREE.MeshStandardMaterial({
+    // Soft protective holographic cyan/blue aura ring behind the emblem
+    const coreAuraGeom = new THREE.RingGeometry(0.78, 0.96, 64);
+    const coreAuraMat = new THREE.MeshBasicMaterial({
       color: 0x22D3EE,
-      emissive: 0x22D3EE,
-      emissiveIntensity: 1.5,
-      roughness: 0.1,
+      transparent: true,
+      opacity: 0.45,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      depthWrite: false,
     });
-    const coreMesh = new THREE.Mesh(coreGeom, coreMat);
-    coreMesh.position.set(0, 0, 0.25);
-    shieldGroup.add(coreMesh);
+    const coreAuraMesh = new THREE.Mesh(coreAuraGeom, coreAuraMat);
+    coreAuraMesh.position.set(0, 0, 0.16);
+    shieldGroup.add(coreAuraMesh);
+
+    // Front illuminated SATARK logo decal plane (exact 1:1 aspect ratio, truly transparent alpha)
+    // Mounted flush over the beveled inner metallic armor plate
+    const logoPlaneGeom = new THREE.PlaneGeometry(1.72, 1.72);
+    const logoPlaneMat = new THREE.MeshBasicMaterial({
+      map: logoTexture,
+      transparent: true,
+      alphaTest: 0.15,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const logoPlaneMesh = new THREE.Mesh(logoPlaneGeom, logoPlaneMat);
+    logoPlaneMesh.position.set(0, 0, 0.20);
+    shieldGroup.add(logoPlaneMesh);
 
     // Part 7 & 8: Dual Concentric Orbital Protective Energy Rings
     const ring1Geom = new THREE.TorusGeometry(1.9, 0.018, 12, 64);
@@ -403,19 +347,15 @@ export const ThreeShieldCanvas: React.FC<ThreeShieldCanvasProps> = ({
       // Handle Preset Color Shifts & Wireframe
       hullMat.wireframe = wireframe;
       innerMat.wireframe = wireframe;
-      blueMat.wireframe = wireframe;
-      redMat.wireframe = wireframe;
 
       if (isSos || preset === 'emergency') {
-        redMat.emissiveIntensity = 1.4 + Math.sin(elapsedTime * 6) * 0.6;
-        blueMat.emissiveIntensity = 0.3;
-        coreMat.color.setHex(0xFF304F);
-        coreMat.emissive.setHex(0xFF304F);
+        coreAuraMat.color.setHex(0xFF304F);
+        coreAuraMat.opacity = 0.65;
+        coreAuraMesh.scale.setScalar(1 + Math.sin(elapsedTime * 6) * 0.05);
       } else {
-        redMat.emissiveIntensity = 0.6 + Math.sin(elapsedTime * 2) * 0.2;
-        blueMat.emissiveIntensity = 0.8 + Math.cos(elapsedTime * 2.5) * 0.3;
-        coreMat.color.setHex(0x22D3EE);
-        coreMat.emissive.setHex(0x22D3EE);
+        coreAuraMat.color.setHex(0x22D3EE);
+        coreAuraMat.opacity = 0.45;
+        coreAuraMesh.scale.setScalar(1 + Math.sin(elapsedTime * 2) * 0.02);
       }
 
       // Smooth auto-rotation + damped user drag
@@ -439,9 +379,8 @@ export const ThreeShieldCanvas: React.FC<ThreeShieldCanvasProps> = ({
       ring2.rotation.z -= 0.5 * delta * speed;
       radarDisk.rotation.z += 0.25 * delta;
 
-      // Pulse core reactor
-      coreMesh.rotation.x += 1.5 * delta;
-      coreMesh.rotation.y += 1.2 * delta;
+      // Subtle aura rotation around genuine logo
+      coreAuraMesh.rotation.z += 0.3 * delta;
 
       // Animate particle drift
       const positions = particleGeom.attributes.position.array as Float32Array;
@@ -474,14 +413,11 @@ export const ThreeShieldCanvas: React.FC<ThreeShieldCanvasProps> = ({
       hullMat.dispose();
       innerGeom.dispose();
       innerMat.dispose();
-      blueGeom.dispose();
-      blueMat.dispose();
-      redGeom.dispose();
-      redMat.dispose();
-      sGeom.dispose();
-      sMat.dispose();
-      coreGeom.dispose();
-      coreMat.dispose();
+      logoPlaneGeom.dispose();
+      logoPlaneMat.dispose();
+      coreAuraGeom.dispose();
+      coreAuraMat.dispose();
+      logoTexture.dispose();
       ring1Geom.dispose();
       ring1Mat.dispose();
       ring2Geom.dispose();
